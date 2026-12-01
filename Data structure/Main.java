@@ -621,4 +621,38 @@ public class Main {
         
         
     }
+
+
+
+    //bugrout 2026 question 1
+    public static Queue<Order> uniteOrders(Queue<Order> q)
+    {
+        Queue<Order> tmpQ = new Queue<Order>();
+        Queue<Order> retQ = new Queue<Order>();
+
+        while (!q.isEmpty())
+        {
+            while (!q.isEmpty())
+            {
+                retQ.insert(q.head());
+                if (q.head().getId() ==retQ.head().getId())
+                {
+                    retQ.head().setCount(retQ.head().getCount() + q.head().getCount());
+                    q.remove();
+                }
+                else
+                {
+                    tmpQ.insert(q.head());
+                }
+            }
+
+            while (!tmpQ.isEmpty())
+            {
+                q.insert(tmpQ.remove());
+            }
+        }
+
+        return retQ;
+    }
+
 }
